@@ -6,7 +6,7 @@
 
 **《崩坏：星穹铁道》流萤同人动态立绘 — 35 层实时 WebGL 动画**
 
-[**▶ 在线观看**](https://likefirefly.com/FireflyAfterFlare/) ｜ [FireflyDevs](https://github.com/FireflyDevs) ｜ [反馈问题](https://github.com/FireflyDevs/FireflyAfterFlare/issues)
+[**▶ 在线观看**](https://likefirefly.com/FireflyAfterFlare/) ｜ [**下载视频**](https://github.com/FireflyDevs/FireflyAfterFlare/releases/tag/v1.0.0)
 
 </div>
 
