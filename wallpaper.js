@@ -15,7 +15,7 @@
     if (!props.mouse || m===0) engine.blinkPhase=-1;
     engine.update(0);
     engine.render();
-    if (paused || document.hidden || m===0) engine.stop();
+    if (paused || m===0) engine.stop();
     else engine.start();
   }
   window.wallpaperPropertyListener = {
@@ -30,11 +30,15 @@
     setPaused(value) { paused=value; sync(); }
   };
   document.addEventListener("visibilitychange",sync);
+  addEventListener("pageshow",sync);
+  addEventListener("focus",sync);
+  addEventListener("touchstart",()=>{ if(ready) sync(); },{passive:true});
   addEventListener("resize",()=>{ if(ready) { engine.resize(); sync(); } });
   addEventListener("pointermove",e=>{
     if(ready && props.mouse && props.motion) engine.setPointer(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);
   });
   addEventListener("pointerdown",e=>{
+    if(ready) sync();
     if(ready && props.mouse && props.motion && e.button===0) engine.triggerBlink();
   });
   document.addEventListener("DOMContentLoaded",async()=>{
@@ -53,6 +57,7 @@
       sync();
       canvas.style.opacity=1;
       window.__fireflyLive2D=engine;
+      setTimeout(()=>{ if (ready && !engine._rafId) sync(); }, 1500);
     } catch(error) { console.error(error); }
   });
 })();
