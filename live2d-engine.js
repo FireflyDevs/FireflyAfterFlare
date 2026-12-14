@@ -563,7 +563,15 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.getError(); // clear any stale error before a potentially large upload
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      const uploadError = gl.getError();
+      if (uploadError !== gl.NO_ERROR) {
+        throw new Error(
+          "Texture upload failed (WebGL error 0x" + uploadError.toString(16) + ") for " +
+          ((img.naturalWidth || img.width) + "x" + (img.naturalHeight || img.height))
+        );
+      }
       return tex;
     }
 
@@ -641,6 +649,13 @@
       const gl = this.gl;
 
       if (manifest.atlas) {
+        const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+        if (manifest.atlas.width > maxTex || manifest.atlas.height > maxTex) {
+          throw new Error(
+            "Atlas " + manifest.atlas.width + "x" + manifest.atlas.height +
+            " exceeds MAX_TEXTURE_SIZE " + maxTex
+          );
+        }
         const img = await loadImage(manifest.atlas.src);
         this.atlasTex = this._createTexture(img);
         this.atlasSize = [manifest.atlas.width, manifest.atlas.height];

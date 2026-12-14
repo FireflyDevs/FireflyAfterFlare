@@ -23,15 +23,17 @@
 | 分支 | 内容 | 体积 | 适合 |
 | --- | --- | --- | --- |
 | [**main**](https://github.com/FireflyDevs/FireflyAfterFlare/tree/main) | 35 张独立 WebP 图层 | 约 8.2 MB | 想单独替换 / 微调某一层；兼容 `MAX_TEXTURE_SIZE < 8192` 的设备 |
-| **atlas-webp**（本分支） | **1 张 8192×4096 有损 WebP 图集** | 约 1.6 MB | 想减少文件 / 请求；显存约 128 MiB，需要 GPU 支持 8192 纹理 |
+| **atlas-webp**（本分支） | **1 张图集，桌面 8192 / 手机 4096 自动切换** | 约 1.6 / 1.3 MB | 想减少文件 / 请求；桌面约 128 MiB 显存，手机约 64 MiB |
 
 两个分支的引擎和交互相同，只是图层资源的组织方式不同。`main` 是默认分支。
 
 ## 本分支：atlas-webp
 
-- `assets/atlas/layers.webp`：8192×4096 的 WebP 图集，35 层全部装进一张图，约 1.6 MB。
-- `assets/atlas/rig.js`：每层的 UV 矩形；引擎从同一张纹理按 UV 采样，动画、眨眼、视线和光效都保留。
-- 图集常驻显存约 **128 MiB**（8192×4096 RGBA）。本分支**不提供逐层纹理回退**：`MAX_TEXTURE_SIZE` 小于 8192 的设备请改用 `main` 分支。
+- `assets/atlas/layers.webp`：8192×4096 桌面图集，35 层全部装进一张图，约 1.6 MB，显存约 128 MiB。
+- `assets/atlas/layers-mobile.webp`：4096×4096 手机图集，0.8× 缩放，约 1.3 MB，显存约 64 MiB；避免部分手机无法分配 8192 纹理而黑屏。
+- `assets/atlas/rig.js` / `rig-mobile.js`：对应两档图集的 UV 矩形；引擎按同一套 bbox 采样，动画、眨眼、视线和光效都保留。
+- `wallpaper.js`：在引擎创建后按 UA / `pointer: coarse` / 实际 `MAX_TEXTURE_SIZE` 选择图集，不再额外创建探测用的临时 WebGL context；`?mobile` 强制手机图集；`?debug` 可在手机屏幕左下角显示引擎状态。
+- 如果 8192 图集上传仍失败，`wallpaper.js` 会自动重试一次 4096 图集；两次都失败时只显示首屏海报。
 - 图集为 q92 有损重编码，画面与 35 张无损图层非常接近，但不是逐像素一致。
 
 ## 交互
@@ -71,8 +73,10 @@ FireflyAfterFlare/  (atlas-webp)
 ├── live2d-engine.js    # 自研 WebGL 分层立绘引擎（图集模式）
 ├── assets/
 │   └── atlas/
-│       ├── layers.webp # 35 层合一的 8192×4096 WebP 图集
-│       └── rig.js      # 图集清单：每层 UV 矩形
+│       ├── layers.webp        # 桌面 8192×4096 图集
+│       ├── layers-mobile.webp # 手机 4096×4096 图集
+│       ├── rig.js             # 桌面图集 UV 清单
+│       └── rig-mobile.js      # 手机图集 UV 清单
 ├── poster.webp         # 首屏背景 / 预览图
 └── README.md
 ```
