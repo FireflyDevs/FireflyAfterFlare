@@ -23,7 +23,7 @@
 | 分支 | 内容 | 体积 | 适合 |
 | --- | --- | --- | --- |
 | **main**（本分支） | **35 张独立 WebP 图层** | 约 8.2 MB | 想单独替换 / 微调某一层；兼容 `MAX_TEXTURE_SIZE < 8192` 的设备 |
-| [**atlas-webp**](https://github.com/FireflyDevs/FireflyAfterFlare/tree/atlas-webp) | 1 张 8192×4096 有损 WebP 图集 | 约 1.6 MB | 想减少文件 / 请求；显存约 128 MiB，需要 GPU 支持 8192 纹理 |
+| [**atlas-webp**](https://github.com/FireflyDevs/FireflyAfterFlare/tree/atlas-webp) | 图集版：桌面 8192 / 手机 4096 自动切换 | 约 1.6 / 1.3 MB | 想减少文件 / 请求；桌面约 128 MiB、手机约 64 MiB |
 
 两个分支的引擎和交互相同，只是图层资源的组织方式不同。`main` 是默认分支。
 
