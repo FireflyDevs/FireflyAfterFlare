@@ -1,0 +1,16 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & temp
+*.log
+*.tmp
+
+# Local tooling
+node_modules/
+
+# Local-only embedded fallback for opening index.html via file://
+assets/rig.embedded.js
